@@ -58,4 +58,7 @@ KEYMINT_LATE_PROVISIONING := true
 AVF_ENABLE_ADVANCE_MULTITENANCY := true
 AVF_VALIDATE_CLIENT_VM_USING_DICE_INFO := true
 
+# Allow the binder timeout to account for longer TPM actions.
+TRUSTY_BINDER_TIMEOUT_MSEC := 300000
+
 GATEKEEPER_MANIFEST := trusty/user/app/gatekeeper/manifest-desktop.json
