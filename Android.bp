@@ -30,11 +30,17 @@ avb_add_hash_footer {
     enabled: false,
     target: {
         android_x86_64: {
-            src: ":trusty_desktop_vm_x86_64.bin",
+            src: select(product_variable("eng"), {
+                true: ":trusty_desktop_test_vm_x86_64.bin",
+                default: ":trusty_desktop_vm_x86_64.bin",
+            }),
             enabled: true,
         },
         android_arm64: {
-            src: ":trusty_desktop_vm_arm64.bin",
+            src: select(product_variable("eng"), {
+                true: ":trusty_desktop_test_vm_arm64.bin",
+                default: ":trusty_desktop_vm_arm64.bin",
+            }),
             enabled: true,
         },
     },
