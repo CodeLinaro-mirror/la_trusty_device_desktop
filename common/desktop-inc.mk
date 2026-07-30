@@ -39,8 +39,10 @@ endif
 # Desktop specific keymint access policy.
 TRUSTY_KM_RUST_ACCESS_POLICY := trusty/user/desktop/lib/keymint_access_policy
 
-STORAGE_HAS_RPMB := false
-STORAGE_EXTERNAL_SUPER_BLOCK_MAC := trusty/user/desktop/lib/external_super_block_mac
+STORAGE_HAS_RPMB ?= false
+ifeq (false,$(call TOBOOL,$(STORAGE_HAS_RPMB)))
+STORAGE_EXTERNAL_SUPER_BLOCK_MAC ?= trusty/user/desktop/lib/external_super_block_mac
+endif
 STORAGE_HAS_FS_TDP := true
 STORAGE_USE_EARLY_TDP := true
 SECURE_STORAGE_USE_TDP := true
