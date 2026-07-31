@@ -16,5 +16,7 @@
 MODULES += \
        trusty/kernel/platform/desktop/x86_64/rust \
 
+STORAGE_HAS_RPMB := true
+
 include ../../../x86/generic-x86_64/project/generic-x86_64-inc.mk
 include ../../common/desktop-inc.mk

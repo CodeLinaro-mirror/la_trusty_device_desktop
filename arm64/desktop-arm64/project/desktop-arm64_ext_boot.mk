@@ -19,6 +19,8 @@ DEBUG := 1
 MODULES += \
        trusty/kernel/platform/desktop/arm64/rust \
 
+STORAGE_HAS_RPMB := true
+
 include ../../../arm/generic-arm64/project/generic-arm-virt-inc.mk
 include ../../../arm/generic-arm64/project/generic-arm-inc.mk
 include ../../common/desktop-inc.mk
